@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG to Vue"
+  short_description: "Analyze SVG designs, extract graphic assets, and rebuild interactive Vue components"
+  default_prompt: "Use $svg-to-vue to rebuild this SVG design as an interactive Vue component in the current project."
