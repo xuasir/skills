@@ -4,7 +4,25 @@ Bundle WebAssembly modules in your TypeScript/JavaScript project.
 
 ## Overview
 
-tsdown supports WASM through [`rolldown-plugin-wasm`](https://github.com/sxzz/rolldown-plugin-wasm), enabling direct `.wasm` imports with synchronous and asynchronous instantiation.
+tsdown supports WASM in two ways:
+
+- **Source phase imports** (built into Rolldown, no plugin): `import source mod from './x.wasm'` gives a compiled `WebAssembly.Module`.
+- [`rolldown-plugin-wasm`](https://github.com/sxzz/rolldown-plugin-wasm): direct `.wasm` imports with synchronous and asynchronous instantiation, and `wasm-bindgen` support.
+
+## Source Phase Imports
+
+```ts
+import source addModule from './add.wasm'
+
+const { exports } = await WebAssembly.instantiate(addModule)
+
+// Dynamic form
+const lazyModule = await import.source('./lazy.wasm')
+```
+
+- The `.wasm` file is emitted as an asset. Loading code depends on `platform`: `node` uses `node:fs` + `new WebAssembly.Module()`, `browser` uses `WebAssembly.compileStreaming(fetch(...))` with top-level `await`, `neutral` keeps `import source`.
+- Type checking `import source` requires TypeScript 7.1+.
+- Can be used together with `rolldown-plugin-wasm`.
 
 ## Setup
 
@@ -107,7 +125,6 @@ add(1, 2)
 wasm({
   maxFileSize: 14 * 1024, // Max size for inline (default: 14KB)
   fileName: '[hash][extname]', // Output file name pattern
-  publicPath: '',         // Prefix for non-inlined file paths
   targetEnv: 'auto',      // 'auto' | 'auto-inline' | 'browser' | 'node'
 })
 ```
@@ -116,7 +133,6 @@ wasm({
 |--------|---------|-------------|
 | `maxFileSize` | `14 * 1024` | Max file size for inlining. Set to `0` to always copy. |
 | `fileName` | `'[hash][extname]'` | Pattern for emitted WASM files |
-| `publicPath` | — | Prefix for non-inlined WASM file paths |
 | `targetEnv` | `'auto'` | `'auto'` detects at runtime; `'browser'` omits Node builtins; `'node'` omits fetch |
 
 ## Related Options
