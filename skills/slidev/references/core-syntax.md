@@ -23,6 +23,27 @@ Content
 More content
 ```
 
+Set `nested: true` in slide frontmatter (or on a `src:` import) to stack nested slides vertically in the current column for a 2D slide grid:
+
+```md
+# Topic 1
+
+---
+nested: true
+---
+
+# Detail 1A
+
+---
+src: ./deep-dive.md
+nested: true
+---
+
+---
+
+# Topic 2
+```
+
 ## Headmatter (Deck Config)
 
 First frontmatter block configures the entire deck:
@@ -117,9 +138,9 @@ Alice -> Bob : Hello
 ```
 ````
 
-## MDC Syntax
+## Comark Syntax
 
-Enable with `mdc: true`:
+Enable with `comark: true`:
 
 ```md
 [styled text]{style="color:red"}

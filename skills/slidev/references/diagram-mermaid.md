@@ -5,7 +5,7 @@ description: Create diagrams from text descriptions
 
 # Mermaid Diagrams
 
-Create diagrams from text descriptions.
+Create diagrams from text descriptions via the optional `@slidev/addon-mermaid` addon (pre-installed in `starter` and `full-demo` templates; `pnpm add -D @slidev/addon-mermaid` for standalone `@slidev/cli` installs, or let Slidev prompt on first use).
 
 ## Basic Usage
 
@@ -37,6 +37,18 @@ C -->|Two| E[Result 2]
 - `erDiagram` - Entity relationship
 - `gantt` - Gantt charts
 - `pie` - Pie charts
+
+## Fit Guidance
+
+For large Mermaid diagrams:
+
+- Shorten labels before reducing scale.
+- Split unrelated clusters into separate slides.
+- Change graph direction when width or height is the limiting dimension.
+- Use Mermaid `scale` or a local `<Transform>` for the diagram, not whole-slide `zoom`, when surrounding text already fits.
+- Verify the rendered diagram in the browser or exported artifact.
+
+See [layout-content-fit](layout-content-fit.md) for the broader dense-slide workflow.
 
 ## Resources
 

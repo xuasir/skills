@@ -1,37 +1,53 @@
 ---
 name: exporting
-description: Export presentations to PDF, PPTX, PNG, or Markdown
+description: Export presentations to PDF, PPTX, PNG, Markdown, or standalone HTML
 ---
 
 # Exporting Slides
 
-Export presentations to PDF, PPTX, PNG, or Markdown.
+Export presentations to PDF, PPTX, PNG, Markdown, or standalone HTML.
 
 ## Browser Exporter
 
 Access at `http://localhost:3030/export`:
 - Select format and options
 - Preview and download
+- PPTX here is image-based and requires optional `pptxgenjs` (`pnpm add -D pptxgenjs`; Slidev prompts in dev mode if missing); PDF and `PNGs.gz` work without it; use the CLI for `pptx-editable`
 
 ## CLI Export
 
-Requires playwright:
+Static CLI exports (`pdf`, `png`, `pptx`, `pptx-editable`, `md`) require optional `@slidev/export` and `playwright-chromium` (standalone `--format html` needs neither):
 ```bash
-pnpm add -D playwright-chromium
+pnpm add -D @slidev/export playwright-chromium
 ```
+
+### Standalone HTML Export
+
+```bash
+slidev export --format html
+slidev export --format html --output presentation.html
+```
+
+Bundles JavaScript, CSS, and local assets into a single interactive HTML file with hash routing that opens directly in a browser without a server, `@slidev/export`, or Playwright. Slides with `export: false` are excluded.
 
 ### PDF Export
 
 ```bash
 slidev export
 slidev export --output my-slides.pdf
+slidev export --no-tagged              # Disable tagged (accessible) PDF output
 ```
+
+Generates **tagged (accessible) PDFs** by default (`--tagged`). Note: `--per-slide` does not preserve PDF accessibility tags.
 
 ### PowerPoint Export
 
 ```bash
-slidev export --format pptx
+slidev export --format pptx           # each slide as an image
+slidev export --format pptx-editable  # native shapes, selectable text
 ```
+
+`pptx-editable` measures the rendered slides and rebuilds them as PowerPoint shapes. SVG (including Mermaid), canvas, iframes, KaTeX formulas, gradients and CSS filters stay pictures, and any slide that cannot be rebuilt falls back to the image export on its own. Fonts are named, not embedded. `--per-slide` is not supported with it.
 
 ### PNG Export
 
@@ -50,7 +66,7 @@ slidev export --format md
 
 ### With Click Steps
 
-Export each click as separate page:
+Export each click as separate page (default for PPTX formats):
 ```bash
 slidev export --with-clicks
 ```
@@ -134,7 +150,7 @@ slidev export --wait 3000 --timeout 60000
 
 ### Wrong Global Layer State
 
-Use `--per-slide` or use `slide-top.vue` instead of `global-top.vue`.
+Use `--per-slide` (not supported with `pptx-editable`) or use `slide-top.vue` instead of `global-top.vue`.
 
 ### Broken Emojis
 
